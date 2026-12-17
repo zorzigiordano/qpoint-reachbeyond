@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>qPoint — Reach Beyond / Beyond Reach</title>
+    <meta
+      name="description"
+      content="Complete the puzzle to listen to Reach Beyond / Beyond Reach, the new album by qPoint."
+    />
+    <meta name="theme-color" content="#EF8C18" />
+
+    <!-- Social preview (Open Graph & Twitter Card) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="qPoint — Reach Beyond / Beyond Reach" />
+    <meta
+      property="og:description"
+      content="Complete the puzzle to unlock the reel and tracks from Reach Beyond / Beyond Reach."
+    />
+    <meta property="og:image" content="assets/img/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="qPoint — Reach Beyond / Beyond Reach" />
+    <meta
+      name="twitter:description"
+      content="Complete the puzzle to unlock the reel and tracks from Reach Beyond / Beyond Reach."
+    />
+    <meta name="twitter:image" content="assets/img/og-cover.jpg" />
+
+    <link rel="icon" type="image/webp" href="assets/img/album-cover.webp" />
+    <link rel="preload" as="image" href="assets/img/album-cover.webp" />
+
+    <!-- Modern sans-serif & display fonts (Space Grotesk + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="page-puzzle page-fade">
+    <main class="puzzle-main">
+      <header class="puzzle-header">
+        <img
+          class="album-thumb"
+          src="assets/img/album-cover.webp"
+          alt="Solved cover preview for Reach Beyond"
+          width="56"
+          height="56"
+        />
+        <div class="puzzle-header-text">
+          <h1 class="puzzle-title">qPoint</h1>
+          <p class="puzzle-prompt">
+            Complete the puzzle to <span class="accent-text">Reach Beyond</span>
+          </p>
+        </div>
+      </header>
+
+      <div
+        id="puzzle-board"
+        class="puzzle-board"
+        role="group"
+        aria-label="3 by 3 sliding puzzle featuring the Reach Beyond / Beyond Reach album cover"
+      ></div>
+
+      <p id="puzzle-status" class="sr-only" aria-live="polite"></p>
+    </main>
+
+    <script src="assets/js/puzzle.js" defer></script>
+  </body>
+</html>

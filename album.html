@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>qPoint — Reach Beyond / Beyond Reach</title>
+    <meta
+      name="description"
+      content="Listen to Reach Beyond / Beyond Reach by qPoint: Burnout, Make Noise, and Get Crazy."
+    />
+    <meta name="theme-color" content="#EF8C18" />
+    <meta name="robots" content="noindex" />
+
+    <!-- Immediate access check before rendering any content -->
+    <style>
+      html.gate-pending {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      (function () {
+        document.documentElement.classList.add("gate-pending");
+        try {
+          if (sessionStorage.getItem("puzzleSolved") === "true") {
+            document.documentElement.classList.remove("gate-pending");
+            return;
+          }
+        } catch (err) {}
+        window.location.replace("index.html");
+      })();
+    </script>
+
+    <!-- Social preview (Open Graph & Twitter Card) -->
+    <meta property="og:type" content="music.album" />
+    <meta property="og:title" content="qPoint — Reach Beyond / Beyond Reach" />
+    <meta
+      property="og:description"
+      content="Reel and tracks from Reach Beyond / Beyond Reach by qPoint."
+    />
+    <meta property="og:image" content="assets/img/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="qPoint — Reach Beyond / Beyond Reach" />
+    <meta
+      name="twitter:description"
+      content="Reel and tracks from Reach Beyond / Beyond Reach by qPoint."
+    />
+    <meta name="twitter:image" content="assets/img/og-cover.jpg" />
+
+    <link rel="icon" type="image/webp" href="assets/img/album-cover.webp" />
+
+    <!-- Modern sans-serif & display fonts (Space Grotesk + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="page-album page-fade is-entering">
+    <main class="album-shell">
+      <!-- 1. Header -->
+      <header class="album-header">
+        <img
+          class="album-thumb"
+          src="assets/img/album-cover.webp"
+          alt="Reach Beyond album cover"
+          width="56"
+          height="56"
+        />
+        <h1 class="album-title">
+          qPoint's new album: <span class="accent-text">Reach Beyond</span>
+        </h1>
+      </header>
+
+      <!-- 2. Video Reel (4:3 native ratio: 1440x1080 -> 1280x960) -->
+      <section class="reel-section" aria-label="Album video reel">
+        <div class="reel-frame">
+          <video
+            id="reel-video"
+            class="reel-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="assets/img/teaser-poster.webp"
+            aria-label="Reach Beyond / Beyond Reach video teaser"
+          >
+            <source src="assets/video/teaser.mp4" type="video/mp4" />
+          </video>
+
+          <button
+            id="reel-audio-btn"
+            class="reel-audio-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Unmute reel audio"
+          >
+            <svg
+              class="icon-muted"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg
+              class="icon-unmuted"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              hidden
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span class="reel-audio-label">Audio</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Tracks -->
+      <section class="tracks-section" aria-labelledby="tracks-heading">
+        <h2 id="tracks-heading" class="section-label">Tracks</h2>
+
+        <div class="tracks-list">
+          <!-- Track 1: Burnout -->
+          <article class="track-card" data-track-card data-duration="2:34">
+            <div class="track-top">
+              <button
+                type="button"
+                class="track-play-btn"
+                data-play-btn
+                aria-label="Play Burnout"
+                aria-pressed="false"
+              >
+                <svg
+                  class="icon-play"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <polygon points="7 4 20 12 7 20 7 4" />
+                </svg>
+                <svg
+                  class="icon-pause"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  hidden
+                >
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+              </button>
+
+              <div class="track-info">
+                <div class="track-meta">
+                  <span class="track-number">01</span>
+                  <span class="track-eq" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                </div>
+                <h3 class="track-title">Burnout</h3>
+              </div>
+
+              <span class="track-time" data-track-time>0:00 / 2:34</span>
+            </div>
+
+            <div class="track-seek-wrap">
+              <input
+                type="range"
+                class="track-seek"
+                data-track-seek
+                min="0"
+                max="1000"
+                value="0"
+                aria-label="Seek bar for Burnout"
+              />
+            </div>
+            <p class="track-status" data-track-status hidden></p>
+
+            <audio preload="none" src="assets/audio/burnout.mp3"></audio>
+          </article>
+
+          <!-- Track 2: Make Noise -->
+          <article class="track-card" data-track-card data-duration="3:32">
+            <div class="track-top">
+              <button
+                type="button"
+                class="track-play-btn"
+                data-play-btn
+                aria-label="Play Make Noise"
+                aria-pressed="false"
+              >
+                <svg
+                  class="icon-play"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <polygon points="7 4 20 12 7 20 7 4" />
+                </svg>
+                <svg
+                  class="icon-pause"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  hidden
+                >
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+              </button>
+
+              <div class="track-info">
+                <div class="track-meta">
+                  <span class="track-number">02</span>
+                  <span class="track-eq" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                </div>
+                <h3 class="track-title">Make Noise</h3>
+              </div>
+
+              <span class="track-time" data-track-time>0:00 / 3:32</span>
+            </div>
+
+            <div class="track-seek-wrap">
+              <input
+                type="range"
+                class="track-seek"
+                data-track-seek
+                min="0"
+                max="1000"
+                value="0"
+                aria-label="Seek bar for Make Noise"
+              />
+            </div>
+            <p class="track-status" data-track-status hidden></p>
+
+            <audio preload="none" src="assets/audio/make-noise.mp3"></audio>
+          </article>
+
+          <!-- Track 3: Get Crazy -->
+          <article class="track-card" data-track-card data-duration="3:08">
+            <div class="track-top">
+              <button
+                type="button"
+                class="track-play-btn"
+                data-play-btn
+                aria-label="Play Get Crazy"
+                aria-pressed="false"
+              >
+                <svg
+                  class="icon-play"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <polygon points="7 4 20 12 7 20 7 4" />
+                </svg>
+                <svg
+                  class="icon-pause"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  hidden
+                >
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+              </button>
+
+              <div class="track-info">
+                <div class="track-meta">
+                  <span class="track-number">03</span>
+                  <span class="track-eq" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                </div>
+                <h3 class="track-title">Get Crazy</h3>
+              </div>
+
+              <span class="track-time" data-track-time>0:00 / 3:08</span>
+            </div>
+
+            <div class="track-seek-wrap">
+              <input
+                type="range"
+                class="track-seek"
+                data-track-seek
+                min="0"
+                max="1000"
+                value="0"
+                aria-label="Seek bar for Get Crazy"
+              />
+            </div>
+            <p class="track-status" data-track-status hidden></p>
+
+            <audio preload="none" src="assets/audio/get-crazy.mp3"></audio>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Social Links -->
+      <section class="social-section" aria-labelledby="social-heading">
+        <h2 id="social-heading" class="section-label">Listen &amp; Follow</h2>
+
+        <div class="social-grid">
+          <a
+            class="social-link"
+            href="https://www.instagram.com/qpointmusic/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="qPoint on Instagram"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a
+            class="social-link"
+            href="https://tiktok.com/@qpointmusic"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="qPoint on TikTok"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.26 8.26 0 0 0 4.76 1.5V6.86a4.82 4.82 0 0 1-1-.17z" />
+            </svg>
+            <span>TikTok</span>
+          </a>
+
+          <a
+            class="social-link"
+            href="https://open.spotify.com/intl-it/artist/0kwIwGAaqlzAbDwZ12TZCs?si=NPUgSOUxSy-tO-NkHXFtFg"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="qPoint on Spotify"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.58 14.42a.62.62 0 0 1-.86.21c-2.36-1.44-5.33-1.77-8.83-.97a.62.62 0 1 1-.28-1.22c3.83-.87 7.12-.49 9.76 1.12a.62.62 0 0 1 .21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.7-1.66-6.82-2.14-10.02-1.17a.78.78 0 0 1-.45-1.5c3.65-1.11 8.18-.57 11.28 1.34a.78.78 0 0 1 .26 1.07zm.11-2.83c-3.24-1.92-8.58-2.1-11.67-1.16a.94.94 0 0 1-.55-1.8c3.55-1.08 9.45-.87 13.17 1.34a.94.94 0 0 1-.95 1.62z" />
+            </svg>
+            <span>Spotify</span>
+          </a>
+
+          <a
+            class="social-link"
+            href="https://soundcloud.com/qpointmusic"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="qPoint on SoundCloud"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M11.56 8.87V17h8.26a2.68 2.68 0 0 0 .54-5.31 4.25 4.25 0 0 0-8.28-2.31 2.86 2.86 0 0 0-.52-.51zM9.8 9.8a.6.6 0 0 0-.6.6v6a.6.6 0 0 0 1.2 0v-6a.6.6 0 0 0-.6-.6zm-2.3 1.4a.6.6 0 0 0-.6.6v4.6a.6.6 0 0 0 1.2 0v-4.6a.6.6 0 0 0-.6-.6zm-2.3 1.3a.6.6 0 0 0-.6.6v3.3a.6.6 0 0 0 1.2 0v-3.3a.6.6 0 0 0-.6-.6zm-2.3 1.4a.6.6 0 0 0-.6.6v1.9a.6.6 0 0 0 1.2 0v-1.9a.6.6 0 0 0-.6-.6z" />
+            </svg>
+            <span>SoundCloud</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/album.js" defer></script>
+  </body>
+</html>
