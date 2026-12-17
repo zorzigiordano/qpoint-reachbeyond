@@ -114,6 +114,9 @@
     var playIcon = playBtn.querySelector(".icon-play");
     var pauseIcon = playBtn.querySelector(".icon-pause");
     var isSeeking = false;
+    var activePointerId = null;
+    var pendingSeekRatio = null;
+    var dragRatio = 0;
 
     var player = {
       card: card,
@@ -121,17 +124,37 @@
     };
     players.push(player);
 
-    function updateProgressVisual(ratio) {
-      var clamped = Math.max(0, Math.min(1, ratio || 0));
-      seekEl.style.setProperty("--progress", clamped * 100 + "%");
+    function parseFallbackSeconds(str) {
+      var parts = String(str).split(":");
+      if (parts.length !== 2) return 0;
+      var m = Number(parts[0]);
+      var s = Number(parts[1]);
+      return Number.isFinite(m) && Number.isFinite(s) ? m * 60 + s : 0;
     }
 
-    function updateTimeDisplay() {
-      var cur = formatTime(audio.currentTime);
+    function getKnownDuration() {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        return audio.duration;
+      }
+      return parseFallbackSeconds(fallbackDuration);
+    }
+
+    function updateProgressVisual(ratio) {
+      var clamped = Math.max(0, Math.min(1, ratio || 0));
+      var pct = Math.round(clamped * 100);
+      seekEl.style.setProperty("--progress", clamped * 100 + "%");
+      seekEl.setAttribute("aria-valuenow", String(pct));
+    }
+
+    function updateTimeDisplay(overrideSeconds) {
+      var curSeconds =
+        typeof overrideSeconds === "number" ? overrideSeconds : audio.currentTime;
+      var cur = formatTime(curSeconds);
       var dur = Number.isFinite(audio.duration)
         ? formatTime(audio.duration)
         : fallbackDuration;
       timeEl.textContent = cur + " / " + dur;
+      seekEl.setAttribute("aria-valuetext", cur);
     }
 
     function syncPlayUI() {
@@ -174,23 +197,41 @@
     audio.addEventListener("pause", syncPlayUI);
 
     audio.addEventListener("ended", function () {
+      pendingSeekRatio = null;
       audio.currentTime = 0;
-      seekEl.value = "0";
       updateProgressVisual(0);
-      updateTimeDisplay();
+      updateTimeDisplay(0);
       syncPlayUI();
     });
 
+    function applyPendingSeek() {
+      if (
+        pendingSeekRatio !== null &&
+        Number.isFinite(audio.duration) &&
+        audio.duration > 0
+      ) {
+        var targetTime = pendingSeekRatio * audio.duration;
+        pendingSeekRatio = null;
+        audio.currentTime = targetTime;
+        updateProgressVisual(targetTime / audio.duration);
+        updateTimeDisplay(targetTime);
+      }
+    }
+
     audio.addEventListener("loadedmetadata", function () {
-      updateTimeDisplay();
+      applyPendingSeek();
+      if (!isSeeking && pendingSeekRatio === null) {
+        updateTimeDisplay();
+      }
     });
 
+    audio.addEventListener("canplay", applyPendingSeek);
+
     audio.addEventListener("timeupdate", function () {
-      if (isSeeking) return;
+      if (isSeeking || pendingSeekRatio !== null) return;
       var duration = audio.duration;
       if (Number.isFinite(duration) && duration > 0) {
         var ratio = audio.currentTime / duration;
-        seekEl.value = String(Math.round(ratio * 1000));
         updateProgressVisual(ratio);
       }
       updateTimeDisplay();
@@ -204,30 +245,112 @@
       syncPlayUI();
     });
 
-    // Seek interattivo
-    seekEl.addEventListener("pointerdown", function () {
-      isSeeking = true;
-    });
+    function getRatioFromClientX(clientX) {
+      var rect = seekEl.getBoundingClientRect();
+      if (!rect.width) return 0;
+      return Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    }
 
-    seekEl.addEventListener("input", function () {
-      var ratio = Number(seekEl.value) / 1000;
+    function previewSeek(ratio) {
+      dragRatio = ratio;
       updateProgressVisual(ratio);
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        timeEl.textContent =
-          formatTime(ratio * audio.duration) + " / " + formatTime(audio.duration);
+      var knownDur = getKnownDuration();
+      if (knownDur > 0) {
+        updateTimeDisplay(ratio * knownDur);
       }
+    }
+
+    function commitSeek(ratio) {
+      var clamped = Math.max(0, Math.min(1, ratio));
+      updateProgressVisual(clamped);
+
+      if (Number.isFinite(audio.duration) && audio.duration > 0 && audio.readyState >= 1) {
+        pendingSeekRatio = null;
+        var target = clamped * audio.duration;
+        audio.currentTime = target;
+        updateTimeDisplay(target);
+      } else {
+        // preload="none": salva il punto scelto e carica i metadati su richiesta
+        pendingSeekRatio = clamped;
+        var knownDur = getKnownDuration();
+        if (knownDur > 0) {
+          updateTimeDisplay(clamped * knownDur);
+        }
+        if (audio.readyState === 0) {
+          audio.load();
+        }
+      }
+    }
+
+    // Seek interattivo touch/mouse compatibile con smartphone (tap diretto + drag)
+    seekEl.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      activePointerId = e.pointerId;
+      isSeeking = true;
+      seekEl.classList.add("is-dragging");
+      if (seekEl.setPointerCapture) {
+        try {
+          seekEl.setPointerCapture(e.pointerId);
+        } catch (err) {}
+      }
+      previewSeek(getRatioFromClientX(e.clientX));
     });
 
-    seekEl.addEventListener("change", function () {
-      var ratio = Number(seekEl.value) / 1000;
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        audio.currentTime = ratio * audio.duration;
-      }
-      isSeeking = false;
+    seekEl.addEventListener("pointermove", function (e) {
+      if (!isSeeking || e.pointerId !== activePointerId) return;
+      previewSeek(getRatioFromClientX(e.clientX));
     });
 
-    seekEl.addEventListener("pointerup", function () {
+    function endSeek(e) {
+      if (!isSeeking || e.pointerId !== activePointerId) return;
+      var finalRatio = getRatioFromClientX(e.clientX);
       isSeeking = false;
+      activePointerId = null;
+      seekEl.classList.remove("is-dragging");
+      if (seekEl.releasePointerCapture) {
+        try {
+          seekEl.releasePointerCapture(e.pointerId);
+        } catch (err) {}
+      }
+      commitSeek(finalRatio);
+    }
+
+    seekEl.addEventListener("pointerup", endSeek);
+    seekEl.addEventListener("pointercancel", function (e) {
+      if (!isSeeking || e.pointerId !== activePointerId) return;
+      isSeeking = false;
+      activePointerId = null;
+      seekEl.classList.remove("is-dragging");
+      commitSeek(dragRatio);
+    });
+
+    // Supporto tastiera per accessibilità (role="slider")
+    seekEl.addEventListener("keydown", function (e) {
+      var dur = getKnownDuration();
+      if (!dur) return;
+      var curRatio =
+        Number.isFinite(audio.duration) && audio.duration > 0
+          ? audio.currentTime / audio.duration
+          : pendingSeekRatio !== null
+          ? pendingSeekRatio
+          : 0;
+      var step = 5 / dur;
+      var nextRatio = null;
+
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        nextRatio = Math.min(1, curRatio + step);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        nextRatio = Math.max(0, curRatio - step);
+      } else if (e.key === "Home") {
+        nextRatio = 0;
+      } else if (e.key === "End") {
+        nextRatio = 1;
+      }
+
+      if (nextRatio !== null) {
+        e.preventDefault();
+        commitSeek(nextRatio);
+      }
     });
 
     updateProgressVisual(0);
